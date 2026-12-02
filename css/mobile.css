@@ -1,0 +1,125 @@
+/* Phone layout (iPhone and other narrow screens). Desktop is untouched: everything is inside the media query. */
+:root { --tabbar: 0px; --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); }
+html { -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+button, a, .btn, .sq, .map-tile { touch-action: manipulation; }
+
+@media (max-width: 760px) {
+  :root { --tabbar: calc(56px + var(--safe-b)); --pw: calc(100vw - 16px); }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, select { -webkit-user-select: text; user-select: text; font-size: 16px; }
+
+  /* sidebar -> bottom tab bar */
+  .app { display: block; height: 100dvh; }
+  .sidebar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--tabbar); z-index: 50; padding: 0 0 var(--safe-b);
+    flex-direction: row; border-top: 1px solid #3a3733; box-shadow: 0 -4px 14px rgba(0,0,0,.3); }
+  .logo, .side-bottom { display: none; }
+  .nav { display: flex; width: 100%; }
+  .nav a { flex: 1; flex-direction: column; gap: 3px; padding: 7px 0 4px; font-size: 10.5px; font-weight: 700; border-left: 0; border-top: 3px solid transparent; justify-content: flex-start; }
+  .nav a.active { border-left: 0; border-top-color: var(--green-hi); background: transparent; }
+  .nav a svg { width: 25px; height: 25px; }
+  .main { height: calc(100dvh - var(--tabbar)); padding-top: var(--safe-t); -webkit-overflow-scrolling: touch; }
+
+  /* play / review: board on top, panel underneath */
+  .page-board, .page-board.side-layout { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 6px; padding: 6px 8px 14px; min-height: 0;
+    --bs: min(var(--pw), calc(100dvh - var(--tabbar) - var(--safe-t) - 150px)); }
+  .page-board.has-eval, .page-board.side-layout.has-eval { --bs: min(calc(var(--pw) - 26px), calc(100dvh - var(--tabbar) - var(--safe-t) - 150px)); }
+  .board-col { align-items: center; }
+  .board-wrap { min-width: 0; min-height: 0; }
+  .evalbar { min-height: 0; width: 20px; }
+  .board-row { justify-content: center; gap: 6px; }
+  .side-col { width: 100%; height: auto; min-height: 0; display: contents; }
+  .side-col .player { height: 46px; padding: 0 6px; order: 0; }
+  .side-col .player .clock { font-size: 19px; min-width: 84px; padding: 6px 9px; }
+  .page-board.side-layout .board-wrap { box-shadow: 0 0 0 2px #3a3733; }
+  .panel, .side-col .panel { width: 100%; height: auto; min-height: 0; max-height: none; flex: none; }
+  .panel-head { padding: 10px 12px; font-size: 17px; }
+  .panel-body { padding: 10px 12px; max-height: 46dvh; }
+  .panel-foot { padding: 10px 12px; flex-wrap: wrap; }
+  .panel-tools .icon-btn { width: 40px; height: 40px; }
+  .moves .row { min-height: 34px; }
+  .bot-hero .big-av, .bot-hero .big-av svg { width: 76px; height: 76px; }
+  .bot-title { font-size: 19px; }
+  .bot-grid { grid-template-columns: repeat(auto-fill, 58px); gap: 6px; }
+  .bot-tile { width: 58px; height: 58px; }
+  .bot-tile svg { width: 52px; height: 52px; }
+  .player .av, .player .av svg { width: 34px; height: 34px; }
+  .chat { padding: 10px 12px; }
+  .coach { padding: 10px 12px; }
+  .coach .av, .coach .av svg { width: 44px; height: 44px; }
+  .graph { margin: 8px 12px 4px; }
+  .review-grid { grid-template-columns: 1fr 96px 46px 46px; }
+
+  /* pages */
+  .page { padding: 16px 12px 24px; }
+  .page h1 { font-size: 25px; }
+  .hero { grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }
+  .hero .board-wrap { --bs: calc(100vw - 24px); }
+  .hero h1 { font-size: 32px; }
+  .hero p { font-size: 15px; margin-bottom: 14px; }
+  .hero .stack { max-width: none; }
+  .hero .btn-big { font-size: 18px; padding: 13px 16px; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { padding: 12px; }
+  .card .big { font-size: 24px; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .list { overflow-x: auto; }
+  .list th, .list td { padding: 9px 7px; font-size: 13px; }
+  .list table th:nth-child(2), .list table td:nth-child(2),
+  .list table th:nth-child(4), .list table td:nth-child(4),
+  .list table th:nth-child(6), .list table td:nth-child(6) { display: none; }
+  .mini-av { margin-right: 5px; }
+  .modal { max-width: calc(100vw - 24px); }
+  .toast { bottom: calc(var(--tabbar) + 14px); }
+
+  /* puzzle / learn paths and the solve screens */
+  .app-screen, .solve { height: calc(100dvh - var(--tabbar) - var(--safe-t)); }
+  .app-head { height: 50px; font-size: 18px; }
+  .app-head .back, .app-head .gear { top: 5px; }
+  .app-head .back { left: 6px; } .app-head .gear { right: 6px; }
+  .coach-float { left: 8px; top: 58px; max-width: calc(100vw - 16px); }
+  .coach-float .av, .coach-float .av svg { width: 46px; height: 46px; }
+  .app-bottom { padding: 8px 12px 10px; }
+  .btn-cta { font-size: 18px; padding: 12px; }
+  .solve-body { flex-direction: column; align-items: center; gap: 10px; padding: 8px 8px 14px;
+    --sb: min(var(--pw), calc(100dvh - var(--tabbar) - var(--safe-t) - 240px)); }
+  .solve-board { min-width: 0; min-height: 0; box-shadow: 0 0 0 3px #3a3733, 0 8px 20px rgba(0,0,0,.45); }
+  .solve-side { width: 100%; min-width: 0; min-height: 0; gap: 10px; }
+  .solve-coach .av, .solve-coach .av svg { width: 48px; height: 48px; }
+  .solve-actions .big { font-size: 18px; padding: 13px; }
+  .tool-btn { padding: 9px 6px; font-size: 12px; }
+  .done-modal { padding: 20px 16px 16px; }
+  .list-sheet { max-height: 60dvh; }
+}
+
+@media (max-width: 380px) {
+  .cards { grid-template-columns: 1fr; }
+  .nav a { font-size: 9.5px; }
+}
+
+@media (max-width: 760px) {
+  /* bot bar above the board, your bar below it, then the panel */
+  .page-board.side-layout .side-col > :first-child { order: 1; }
+  .page-board.side-layout .board-row { order: 2; }
+  .page-board.side-layout .side-col > :last-child { order: 3; }
+  .page-board.side-layout .side-col > .panel { order: 4; margin-top: 4px; }
+}
+
+@media (max-width: 760px) {
+  /* game screens fit the phone: the panel takes the space left under the board and scrolls inside */
+  .page-board.side-layout { height: 100%; padding-bottom: 8px; }
+  .page-board.side-layout .side-col > .panel { flex: 1 1 auto; min-height: 170px; }
+  .page-board.side-layout .panel-body { max-height: none; }
+  .page-board.side-layout .chat { display: none; }
+  .page-board.side-layout .panel-head { padding: 8px 12px; }
+}
+
+@media (max-width: 760px) {
+  /* Review has a lot of content: let the page scroll instead of squeezing the panel */
+  .page-board.side-layout.has-eval { height: auto; }
+  .page-board.side-layout.has-eval .side-col > .panel { flex: none; }
+  .page-board.side-layout.has-eval .panel-body { overflow: visible; }
+}
+
+.nav a.nav-home { display: none; }
+@media (max-width: 760px) { .nav a.nav-home { display: flex; } }

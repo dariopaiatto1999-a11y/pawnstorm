@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pawnstorm · Play Chess</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/path.css">
+<link rel="stylesheet" href="css/mobile.css">
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pawnstorm">
+<meta name="description" content="Play bots, solve puzzles, learn chess and review your games. Runs offline, powered by Stockfish 19.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<script>window.PS_STATIC = true;</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="logo" href="#/"><span>Pawn<b>storm</b></span></a>
+    <nav class="nav">
+      <a href="#/" data-nav="home" class="nav-home">Home</a>
+      <a href="#/play" data-nav="play">Play</a>
+      <a href="#/puzzles" data-nav="puzzles">Puzzles</a>
+      <a href="#/learn" data-nav="learn">Learn</a>
+      <a href="#/review" data-nav="review">Review</a>
+      <a href="#/games" data-nav="games">Games</a>
+      <a href="#/settings" data-nav="settings">Settings</a>
+    </nav>
+    <div class="side-bottom"><span class="engine-dot" id="engineDot"></span><span id="engineTxt">Engine...</span></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<script src="js/chess.js"></script>
+<script src="js/pieces.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/board.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/openings.js"></script>
+<script src="js/bots.js"></script>
+<script src="js/app.js"></script>
+<script src="js/play.js"></script>
+<script src="js/pathui.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/review.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+  // a new version took over: reload once so the page uses the new files
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (!reloaded) { reloaded = true; location.reload(); } });
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+</script>
+<script>App.start();</script>
+</body>
+</html>
